@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:my_app/screens/Student/ProfileS.dart';
 import 'package:my_app/screens/Student/dashboard-main.dart';
 import 'package:my_app/screens/Student/progress.dart';
-import 'package:my_app/screens/Teacher/tutor.dart';
+import 'package:my_app/screens/Student/tutor.dart';
+
 
 class NavBar_Stu extends StatelessWidget {
   final int selectedIndex;
@@ -46,7 +47,7 @@ class NavBar_Stu extends StatelessWidget {
                       page = const Progress();
                       break;
                     case 2:
-                      page = const Tutor ();
+                      page = const TutorS ();
                       break;
                     case 3:
                       page = const Profile();

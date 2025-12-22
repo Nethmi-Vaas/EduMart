@@ -1,10 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:my_app/screens/Teacher/EditCreateLesson.dart';
+import 'package:my_app/screens/Nav_Bar_Te.dart';
+
 class Lesson extends StatefulWidget {
 	const Lesson({super.key});
 	@override
 		LessonState createState() => LessonState();
 	}
 class LessonState extends State<Lesson> {
+    int selectedIndex = 0;
+  void _onItemTapped(int index) {
+    setState(() {
+      selectedIndex = index;
+    });
+  }
 	@override
 	Widget build(BuildContext context) {
 		return Scaffold(
@@ -100,7 +109,13 @@ class LessonState extends State<Lesson> {
 																		bottom: 0,
 																		right: 33,
 																		child: InkWell(
-																			onTap: () { print('Pressed'); },
+																			
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const EditCreateLesson()),
+          );
+        },
 																			child: IntrinsicWidth(
 																				child: IntrinsicHeight(
 																					child: Container(
@@ -836,164 +851,16 @@ class LessonState extends State<Lesson> {
 															),
 														),
 													),
-													IntrinsicHeight(
-														child: Container(
-															color: Color(0xFF000000),
-															padding: const EdgeInsets.symmetric(vertical: 30),
-															width: double.infinity,
-															child: Row(
-																crossAxisAlignment: CrossAxisAlignment.start,
-																children: [
-																	IntrinsicWidth(
-																		child: IntrinsicHeight(
-																			child: Container(
-																				margin: const EdgeInsets.only( left: 50),
-																				child: Column(
-																					children: [
-																						Container(
-																							margin: const EdgeInsets.only( bottom: 17),
-																							width: 24,
-																							height: 24,
-																							child: Image.network(
-																								"https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/fd13a653-c74a-4303-9569-4a990e15ace0",
-																								fit: BoxFit.fill,
-																							)
-																						),
-																						Text(
-																							"HOME",
-																							style: TextStyle(
-																								color: Color(0xFFFFFFFF),
-																								fontSize: 12,
-																							),
-																						),
-																					]
-																				),
-																			),
-																		),
-																	),
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																	IntrinsicWidth(
-																		child: IntrinsicHeight(
-																			child: Column(
-																				children: [
-																					Container(
-																						margin: const EdgeInsets.only( bottom: 17),
-																						width: 24,
-																						height: 24,
-																						child: Image.network(
-																							"https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/d606b1c4-799f-4c46-87f9-33a03fae5ab8",
-																							fit: BoxFit.fill,
-																						)
-																					),
-																					Text(
-																						"Lessons",
-																						style: TextStyle(
-																							color: Color(0xFFFFFFFF),
-																							fontSize: 12,
-																						),
-																					),
-																				]
-																			),
-																		),
-																	),
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																	IntrinsicWidth(
-																		child: IntrinsicHeight(
-																			child: Column(
-																				children: [
-																					Container(
-																						margin: const EdgeInsets.only( bottom: 17),
-																						width: 24,
-																						height: 24,
-																						child: Image.network(
-																							"https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/3f585977-dbb7-4837-ad4f-25e62c862185",
-																							fit: BoxFit.fill,
-																						)
-																					),
-																					Text(
-																						"TUTOR",
-																						style: TextStyle(
-																							color: Color(0xFFFFFFFF),
-																							fontSize: 12,
-																						),
-																					),
-																				]
-																			),
-																		),
-																	),
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																	IntrinsicWidth(
-																		child: IntrinsicHeight(
-																			child: Column(
-																				children: [
-																					IntrinsicWidth(
-																						child: IntrinsicHeight(
-																							child: Container(
-																								color: Color(0xFF000000),
-																								padding: const EdgeInsets.all(4),
-																								margin: const EdgeInsets.only( bottom: 17),
-																								child: Column(
-																									crossAxisAlignment: CrossAxisAlignment.start,
-																									children: [
-																										Container(
-																											width: 16,
-																											height: 16,
-																											child: Image.network(
-																												"https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/731a22f8-d7c7-42c4-9a54-9d1a77627a2d",
-																												fit: BoxFit.fill,
-																											)
-																										),
-																									]
-																								),
-																							),
-																						),
-																					),
-																					Text(
-																						"PROFILE",
-																						style: TextStyle(
-																							color: Color(0xFFFFFFFF),
-																							fontSize: 12,
-																						),
-																					),
-																				]
-																			),
-																		),
-																	),
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																]
-															),
-														),
-													),
-												],
-											)
-										),
-									),
-								),
-							),
-						],
+													
+            ]),
+          ))))],
 					),
 				),
 			),
+      bottomNavigationBar: Nav_Bar_Te(
+        selectedIndex: selectedIndex,
+        onItemTapped: _onItemTapped,
+      ),
 		);
 	}
 }

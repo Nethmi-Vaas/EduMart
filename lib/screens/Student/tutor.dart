@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:my_app/screens/NavBar_Stu.dart';
 
-class Tutor extends StatefulWidget {
-  const Tutor({super.key});
+class TutorS extends StatefulWidget {
+  const TutorS({super.key});
+  
+
   @override
-  TutorState createState() => TutorState();
+  _TutorSState createState() => _TutorSState();
 }
 
-class TutorState extends State<Tutor> {
-  int selectedIndex = 0;
+class _TutorSState extends State<TutorS> {
   final TextEditingController _controller = TextEditingController();
+  final ScrollController _scrollController = ScrollController();
+  int selectedIndex = 0;
 
   void _onItemTapped(int index) {
     setState(() {
@@ -17,16 +21,96 @@ class TutorState extends State<Tutor> {
     });
   }
 
-  // Temporary handlers for icons
-  void _onPickImage() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Image picker pressed')),
-    );
+  List<Map<String, dynamic>> messages = [
+    {
+      "text":
+          "Hi! I'm your AI tutor, always here to help when you're stuck on a problem. What would you like to learn about today?",
+      "isUser": false
+    }
+  ];
+
+  PlatformFile? attachedFile;
+
+  // Attach file (frontend only)
+  void _attachFile() async {
+    FilePickerResult? result = await FilePicker.platform.pickFiles();
+    if (result != null) {
+      setState(() {
+        attachedFile = result.files.first;
+      });
+    }
   }
 
-  void _onPickFile() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('File picker pressed')),
+  // Send message along with attached file
+  void _sendMessage() {
+    if (_controller.text.trim().isEmpty && attachedFile == null) return;
+
+    String finalText = _controller.text.trim();
+
+    if (attachedFile != null) {
+      finalText +=
+          finalText.isEmpty ? "" : "\n"; // separate text and attachment
+      finalText += "📎 ${attachedFile!.name}";
+    }
+
+    setState(() {
+      messages.add({"text": finalText, "isUser": true});
+      _controller.clear();
+      attachedFile = null; // reset attachment after sending
+    });
+
+    Future.delayed(Duration(milliseconds: 100), () {
+      _scrollController.animateTo(
+        _scrollController.position.maxScrollExtent + 60,
+        duration: Duration(milliseconds: 300),
+        curve: Curves.easeOut,
+      );
+    });
+  }
+
+  Widget _buildMessage(Map<String, dynamic> msg) {
+    return Container(
+      margin: EdgeInsets.symmetric(vertical: 6),
+      alignment: msg["isUser"] ? Alignment.centerRight : Alignment.centerLeft,
+      child: Row(
+        mainAxisAlignment:
+            msg["isUser"] ? MainAxisAlignment.end : MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (!msg["isUser"])
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: Image.network(
+                "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/1710070a-f9ec-4376-bb10-ed3eea09a9fe",
+                width: 30,
+                height: 30,
+              ),
+            ),
+          Flexible(
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              decoration: BoxDecoration(
+                color: msg["isUser"] ? Color(0xFF08695B) : Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black26,
+                    blurRadius: 2,
+                    offset: Offset(0, 1),
+                  )
+                ],
+              ),
+              child: Text(
+                msg["text"],
+                style: TextStyle(
+                  color: msg["isUser"] ? Colors.white : Colors.black,
+                  fontSize: 14,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -34,98 +118,121 @@ class TutorState extends State<Tutor> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Header with gradient
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 20),
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [Color(0xFF4C05C4), Color(0xFF760297)],
-                    begin: Alignment.topRight,
-                    end: Alignment.bottomRight,
+        child: Column(
+          children: [
+            // Header
+            Container(
+              width: double.infinity,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment(1, -1),
+                  end: Alignment(1, 1),
+                  colors: [Color(0xFF4C05C4), Color(0xFF760297)],
+                ),
+              ),
+              padding: EdgeInsets.only(top: 40, bottom: 16, left: 22, right: 22),
+              child: Row(
+                children: [
+                  Image.network(
+                    "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/87e353fb-32d8-4de3-bcd5-11249328301f",
+                    width: 24,
+                    height: 24,
                   ),
-                ),
-                child: Row(
-                  children: [
-                    Image.network(
-                      "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/87e353fb-32d8-4de3-bcd5-11249328301f",
-                      width: 24,
-                      height: 24,
-                    ),
-                    const SizedBox(width: 16),
-                    const Text(
-                      "AI Tutor\nAlways here to help",
-                      style: TextStyle(color: Colors.white, fontSize: 12),
-                    ),
-                  ],
+                  SizedBox(width: 16),
+                  Text(
+                    "AI Tutor\nAlways here to help",
+                    style: TextStyle(color: Colors.white, fontSize: 12),
+                  ),
+                ],
+              ),
+            ),
+
+            // Messages
+            Expanded(
+              child: SingleChildScrollView(
+                controller: _scrollController,
+                padding: EdgeInsets.all(16),
+                child: Column(
+                  children: messages.map(_buildMessage).toList(),
                 ),
               ),
+            ),
 
-              // Content card
-              Container(
-                margin: const EdgeInsets.all(20),
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(10),
-                  boxShadow: const [
-                    BoxShadow(color: Colors.black26, blurRadius: 4),
-                  ],
-                ),
-                child: const Text(
-                  "Hi! I'm your AI tutor, always here to help when you're stuck on a problem. What would you like to learn about today?",
-                  style: TextStyle(fontSize: 14, color: Colors.black),
-                ),
+            // Bottom input box
+            Container(
+              margin: EdgeInsets.symmetric(horizontal: 22, vertical: 12),
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              decoration: BoxDecoration(
+                color: Color(0xFF08695B),
+                borderRadius: BorderRadius.circular(36),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black26,
+                    blurRadius: 4,
+                    offset: Offset(0, 2),
+                  ),
+                ],
               ),
-
-              // Typing bar with attachments
-              Container(
-                margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(36),
-                  boxShadow: const [
-                    BoxShadow(color: Colors.black12, blurRadius: 4),
-                  ],
-                ),
-                child: Row(
-                  children: [
-                    // TextField
-                    Expanded(
-                      child: TextField(
-                        controller: _controller,
-                        decoration: const InputDecoration(
-                          hintText: 'Type your question...',
-                          border: InputBorder.none,
-                        ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _controller,
+                      style: TextStyle(color: Colors.white),
+                      decoration: InputDecoration(
+                        hintText: attachedFile != null
+                            ? "Attached: ${attachedFile!.name}"
+                            : "Ask questions",
+                        hintStyle: TextStyle(color: Colors.white70),
+                        border: InputBorder.none,
+                        isDense: true,
+                        contentPadding: EdgeInsets.symmetric(vertical: 12),
+                      ),
+                      onSubmitted: (_) => _sendMessage(),
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: _attachFile, // only attach, do not send
+                    child: Container(
+                      padding: EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: Colors.white24,
+                        borderRadius: BorderRadius.circular(36),
+                      ),
+                      child: Icon(
+                        Icons.attach_file,
+                        color: Colors.white,
+                        size: 20,
                       ),
                     ),
-                    // Attachment icon
-                    IconButton(
-                      onPressed: _onPickFile,
-                      icon: const Icon(Icons.attach_file, color: Colors.grey),
+                  ),
+                  SizedBox(width: 10),
+                  GestureDetector(
+                    onTap: _sendMessage,
+                    child: Container(
+                      padding: EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: Colors.white24,
+                        borderRadius: BorderRadius.circular(36),
+                      ),
+                      child: Icon(
+                        Icons.send,
+                        color: Colors.white,
+                        size: 20,
+                      ),
                     ),
-                    // Image icon
-                    IconButton(
-                      onPressed: _onPickImage,
-                      icon: const Icon(Icons.image, color: Colors.grey),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
+        
       ),
       bottomNavigationBar: NavBar_Stu(
-        selectedIndex: selectedIndex,
-        onItemTapped: _onItemTapped,
-      ),
+      selectedIndex: selectedIndex,
+      onItemTapped: _onItemTapped,
+    ),
     );
   }
 }

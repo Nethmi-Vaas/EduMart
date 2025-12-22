@@ -48,7 +48,7 @@ class Quiz1State extends State<Quiz1> {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Quadratic Equations Quiz"),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Color.fromARGB(255, 245, 245, 247),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
@@ -222,3 +222,4 @@ class Quiz1State extends State<Quiz1> {
     );
   }
 }
+
