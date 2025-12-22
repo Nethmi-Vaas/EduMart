@@ -42,15 +42,20 @@ class _2State extends State<page2> {
                             child: Container(
                               margin: const EdgeInsets.only(
                                   top: 103, bottom: 48, left: 38),
-                              child: Row(children: [
-                                Container(
+                              child: Row(
+                                children: [
+                                  InkWell(
+                                      onTap: () {
+                                        Navigator.pop(context); // Back arrow action
+                                      },
+                                child: Container(
                                     margin: const EdgeInsets.only(right: 15),
                                     width: 24,
                                     height: 24,
                                     child: Image.network(
                                       "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/d5e3f0a0-0905-4fe3-9a92-3775347870ec",
                                       fit: BoxFit.fill,
-                                    )),
+                                    ))),
                                 Text(
                                   "Back ",
                                   style: TextStyle(

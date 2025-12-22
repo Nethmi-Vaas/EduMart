@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:my_app/screens/Student/1.dart';
 import 'package:my_app/screens/NavBar_Stu.dart';
+import 'package:my_app/screens/signin.dart';
 
 class DashboardMain extends StatefulWidget {
   const DashboardMain({super.key});
@@ -117,7 +118,12 @@ class DashboardMainState extends State<DashboardMain> {
                                   Expanded(
                                     child: InkWell(
                                       onTap: () {
-                                        print('Pressed');
+                                        Navigator.pushReplacement(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (context) =>
+                                                  const Signin()), // target page
+                                        );
                                       },
                                       child: IntrinsicHeight(
                                         child: Container(

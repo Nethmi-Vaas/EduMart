@@ -1,350 +1,238 @@
 import 'package:flutter/material.dart';
-class Tutor extends StatefulWidget {
-	const Tutor({super.key});
-	@override
-		TutorState createState() => TutorState();
-	}
-class TutorState extends State<Tutor> {
-	@override
-	Widget build(BuildContext context) {
-		return Scaffold(
-			body: SafeArea(
-				child: Container(
-					constraints: const BoxConstraints.expand(),
-					color: Color(0xFFFFFFFF),
-					child: Column(
-						crossAxisAlignment: CrossAxisAlignment.start,
-						children: [
-							Expanded(
-								child: IntrinsicHeight(
-									child: Container(
-										color: Color(0xFFFFFFFF),
-										width: double.infinity,
-										height: double.infinity,
-										child: SingleChildScrollView(
-											child: Column(
-												crossAxisAlignment: CrossAxisAlignment.start,
-												children: [
-													IntrinsicHeight(
-														child: Container(
-															decoration: BoxDecoration(
-																gradient: LinearGradient(
-																	begin: Alignment(1, -1),
-																	end: Alignment(1, 1),
-																	colors: [
-																		Color(0xFF4C05C4),
-																		Color(0xFF760297),
-																	],
-																),
-															),
-															margin: const EdgeInsets.only( bottom: 31),
-															width: double.infinity,
-															child: Row(
-																crossAxisAlignment: CrossAxisAlignment.start,
-																children: [
-																	Container(
-																		margin: const EdgeInsets.only( top: 108, left: 37, right: 16),
-																		width: 24,
-																		height: 24,
-																		child: Image.network(
-																			"https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/87e353fb-32d8-4de3-bcd5-11249328301f",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																	Container(
-																		margin: const EdgeInsets.only( top: 108, bottom: 55),
-																		width: 108,
-																		child: Text(
-																			"AI Tutor\nAlways here to help",
-																			style: TextStyle(
-																				color: Color(0xFFFFFFFF),
-																				fontSize: 12,
-																			),
-																		),
-																	),
-																]
-															),
-														),
-													),
-													IntrinsicWidth(
-														child: IntrinsicHeight(
-															child: Container(
-																margin: const EdgeInsets.only( bottom: 461, left: 38),
-																child: Row(
-																	crossAxisAlignment: CrossAxisAlignment.start,
-																	children: [
-																		Container(
-																			margin: const EdgeInsets.only( right: 9),
-																			width: 30,
-																			height: 30,
-																			child: Image.network(
-																				"https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/1710070a-f9ec-4376-bb10-ed3eea09a9fe",
-																				fit: BoxFit.fill,
-																			)
-																		),
-																		InkWell(
-																			onTap: () { print('Pressed'); },
-																			child: IntrinsicWidth(
-																				child: IntrinsicHeight(
-																					child: Container(
-																						decoration: BoxDecoration(
-																							border: Border.all(
-																								color: Color(0x12000000),
-																								width: 1,
-																							),
-																							borderRadius: BorderRadius.circular(5),
-																							color: Color(0xFFFFFFFF),
-																							boxShadow: [
-																								BoxShadow(
-																									color: Color(0x40000000),
-																									blurRadius: 4,
-																									offset: Offset(0, 0),
-																								),
-																							],
-																						),
-																						padding: const EdgeInsets.only( top: 17, bottom: 17, left: 15, right: 15),
-																						child: Column(
-																							crossAxisAlignment: CrossAxisAlignment.start,
-																							children: [
-																								Container(
-																									width: 215,
-																									child: Text(
-																										"Hi ! I\'m your AI tutor, always here to help when you\'re stuck on a problem. What would you like to learn about today? ",
-																										style: TextStyle(
-																											color: Color(0xFF000000),
-																											fontSize: 14,
-																										),
-																									),
-																								),
-																							]
-																						),
-																					),
-																				),
-																			),
-																		),
-																	]
-																),
-															),
-														),
-													),
-													IntrinsicHeight(
-														child: Container(
-															decoration: BoxDecoration(
-																borderRadius: BorderRadius.circular(36),
-																color: Color(0xFF08695B),
-															),
-															padding: const EdgeInsets.only( top: 4, bottom: 4, left: 26, right: 26),
-															margin: const EdgeInsets.only( bottom: 18, left: 22, right: 22),
-															width: double.infinity,
-															child: Row(
-																children: [
-																	Text(
-																		"Ask quections",
-																		style: TextStyle(
-																			color: Color(0xFF000000),
-																			fontSize: 12,
-																		),
-																	),
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																	Container(
-																		decoration: BoxDecoration(
-																			borderRadius: BorderRadius.circular(36),
-																		),
-																		margin: const EdgeInsets.only( right: 11),
-																		width: 18,
-																		height: 18,
-																		child: ClipRRect(
-																			borderRadius: BorderRadius.circular(36),
-																			child: Image.network(
-																				"https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/0c538bcb-bea4-49fa-b9e1-c19fd5df8a1f",
-																				fit: BoxFit.fill,
-																			)
-																		)
-																	),
-																	Container(
-																		decoration: BoxDecoration(
-																			borderRadius: BorderRadius.circular(36),
-																		),
-																		width: 21,
-																		height: 21,
-																		child: ClipRRect(
-																			borderRadius: BorderRadius.circular(36),
-																			child: Image.network(
-																				"https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/8b713941-569b-4edf-b9fb-5e0f91464588",
-																				fit: BoxFit.fill,
-																			)
-																		)
-																	),
-																]
-															),
-														),
-													),
-													IntrinsicHeight(
-														child: Container(
-															color: Color(0xFF000000),
-															padding: const EdgeInsets.symmetric(vertical: 30),
-															width: double.infinity,
-															child: Row(
-																crossAxisAlignment: CrossAxisAlignment.start,
-																children: [
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																	IntrinsicWidth(
-																		child: IntrinsicHeight(
-																			child: Column(
-																				children: [
-																					Container(
-																						margin: const EdgeInsets.only( bottom: 17),
-																						width: 24,
-																						height: 24,
-																						child: Image.network(
-																							"https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/39d35a4b-4634-4dfb-82c6-cc023dda4cd9",
-																							fit: BoxFit.fill,
-																						)
-																					),
-																					Text(
-																						"HOME",
-																						style: TextStyle(
-																							color: Color(0xFFFFFFFF),
-																							fontSize: 12,
-																						),
-																					),
-																				]
-																			),
-																		),
-																	),
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																	IntrinsicWidth(
-																		child: IntrinsicHeight(
-																			child: Column(
-																				children: [
-																					Container(
-																						margin: const EdgeInsets.only( bottom: 17),
-																						width: 24,
-																						height: 24,
-																						child: Image.network(
-																							"https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/5d3ec9ca-4327-472b-935a-be60267a02d9",
-																							fit: BoxFit.fill,
-																						)
-																					),
-																					Text(
-																						"PROGRESS",
-																						style: TextStyle(
-																							color: Color(0xFFFFFFFF),
-																							fontSize: 12,
-																						),
-																					),
-																				]
-																			),
-																		),
-																	),
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																	IntrinsicWidth(
-																		child: IntrinsicHeight(
-																			child: Column(
-																				children: [
-																					Container(
-																						margin: const EdgeInsets.only( bottom: 17),
-																						width: 24,
-																						height: 24,
-																						child: Image.network(
-																							"https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/d71dffb1-3514-4f55-aad9-1eef5c5daca6",
-																							fit: BoxFit.fill,
-																						)
-																					),
-																					Text(
-																						"TUTOR",
-																						style: TextStyle(
-																							color: Color(0xFFFFFFFF),
-																							fontSize: 12,
-																						),
-																					),
-																				]
-																			),
-																		),
-																	),
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																	IntrinsicWidth(
-																		child: IntrinsicHeight(
-																			child: Column(
-																				children: [
-																					IntrinsicWidth(
-																						child: IntrinsicHeight(
-																							child: Container(
-																								color: Color(0xFF000000),
-																								padding: const EdgeInsets.all(4),
-																								margin: const EdgeInsets.only( bottom: 17),
-																								child: Column(
-																									crossAxisAlignment: CrossAxisAlignment.start,
-																									children: [
-																										Container(
-																											width: 16,
-																											height: 16,
-																											child: Image.network(
-																												"https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/50538284-d9e9-442e-8079-289d6d7c7184",
-																												fit: BoxFit.fill,
-																											)
-																										),
-																									]
-																								),
-																							),
-																						),
-																					),
-																					Text(
-																						"PROFILE",
-																						style: TextStyle(
-																							color: Color(0xFFFFFFFF),
-																							fontSize: 12,
-																						),
-																					),
-																				]
-																			),
-																		),
-																	),
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																]
-															),
-														),
-													),
-												],
-											)
-										),
-									),
-								),
-							),
-						],
-					),
-				),
-			),
-		);
-	}
+import 'package:file_picker/file_picker.dart';
+import 'package:my_app/screens/Nav_Bar_Te.dart';
+
+class TutorT extends StatefulWidget {
+  const TutorT({super.key});
+  
+
+  @override
+  _TutorTState createState() => _TutorTState();
+}
+
+class _TutorTState extends State<TutorT> {
+  final TextEditingController _controller = TextEditingController();
+  final ScrollController _scrollController = ScrollController();
+  int selectedIndex = 0;
+
+  void _onItemTapped(int index) {
+    setState(() {
+      selectedIndex = index;
+    });
+  }
+
+  List<Map<String, dynamic>> messages = [
+    {
+      "text":
+          "Hi! I'm your AI tutor, always here to help when you're stuck on a problem. What would you like to learn about today?",
+      "isUser": false
+    }
+  ];
+
+  PlatformFile? attachedFile;
+
+  // Attach file (frontend only)
+  void _attachFile() async {
+    FilePickerResult? result = await FilePicker.platform.pickFiles();
+    if (result != null) {
+      setState(() {
+        attachedFile = result.files.first;
+      });
+    }
+  }
+
+  // Send message along with attached file
+  void _sendMessage() {
+    if (_controller.text.trim().isEmpty && attachedFile == null) return;
+
+    String finalText = _controller.text.trim();
+
+    if (attachedFile != null) {
+      finalText +=
+          finalText.isEmpty ? "" : "\n"; // separate text and attachment
+      finalText += "📎 ${attachedFile!.name}";
+    }
+
+    setState(() {
+      messages.add({"text": finalText, "isUser": true});
+      _controller.clear();
+      attachedFile = null; // reset attachment after sending
+    });
+
+    Future.delayed(Duration(milliseconds: 100), () {
+      _scrollController.animateTo(
+        _scrollController.position.maxScrollExtent + 60,
+        duration: Duration(milliseconds: 300),
+        curve: Curves.easeOut,
+      );
+    });
+  }
+
+  Widget _buildMessage(Map<String, dynamic> msg) {
+    return Container(
+      margin: EdgeInsets.symmetric(vertical: 6),
+      alignment: msg["isUser"] ? Alignment.centerRight : Alignment.centerLeft,
+      child: Row(
+        mainAxisAlignment:
+            msg["isUser"] ? MainAxisAlignment.end : MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (!msg["isUser"])
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: Image.network(
+                "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/1710070a-f9ec-4376-bb10-ed3eea09a9fe",
+                width: 30,
+                height: 30,
+              ),
+            ),
+          Flexible(
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              decoration: BoxDecoration(
+                color: msg["isUser"] ? Color(0xFF08695B) : Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black26,
+                    blurRadius: 2,
+                    offset: Offset(0, 1),
+                  )
+                ],
+              ),
+              child: Text(
+                msg["text"],
+                style: TextStyle(
+                  color: msg["isUser"] ? Colors.white : Colors.black,
+                  fontSize: 14,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Column(
+          children: [
+            // Header
+            Container(
+              width: double.infinity,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment(1, -1),
+                  end: Alignment(1, 1),
+                  colors: [Color(0xFF4C05C4), Color(0xFF760297)],
+                ),
+              ),
+              padding: EdgeInsets.only(top: 40, bottom: 16, left: 22, right: 22),
+              child: Row(
+                children: [
+                  Image.network(
+                    "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/87e353fb-32d8-4de3-bcd5-11249328301f",
+                    width: 24,
+                    height: 24,
+                  ),
+                  SizedBox(width: 16),
+                  Text(
+                    "AI Tutor\nAlways here to help",
+                    style: TextStyle(color: Colors.white, fontSize: 12),
+                  ),
+                ],
+              ),
+            ),
+
+            // Messages
+            Expanded(
+              child: SingleChildScrollView(
+                controller: _scrollController,
+                padding: EdgeInsets.all(16),
+                child: Column(
+                  children: messages.map(_buildMessage).toList(),
+                ),
+              ),
+            ),
+
+            // Bottom input box
+            Container(
+              margin: EdgeInsets.symmetric(horizontal: 22, vertical: 12),
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              decoration: BoxDecoration(
+                color: Color(0xFF08695B),
+                borderRadius: BorderRadius.circular(36),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black26,
+                    blurRadius: 4,
+                    offset: Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _controller,
+                      style: TextStyle(color: Colors.white),
+                      decoration: InputDecoration(
+                        hintText: attachedFile != null
+                            ? "Attached: ${attachedFile!.name}"
+                            : "Ask questions",
+                        hintStyle: TextStyle(color: Colors.white70),
+                        border: InputBorder.none,
+                        isDense: true,
+                        contentPadding: EdgeInsets.symmetric(vertical: 12),
+                      ),
+                      onSubmitted: (_) => _sendMessage(),
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: _attachFile, // only attach, do not send
+                    child: Container(
+                      padding: EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: Colors.white24,
+                        borderRadius: BorderRadius.circular(36),
+                      ),
+                      child: Icon(
+                        Icons.attach_file,
+                        color: Colors.white,
+                        size: 20,
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 10),
+                  GestureDetector(
+                    onTap: _sendMessage,
+                    child: Container(
+                      padding: EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: Colors.white24,
+                        borderRadius: BorderRadius.circular(36),
+                      ),
+                      child: Icon(
+                        Icons.send,
+                        color: Colors.white,
+                        size: 20,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        
+      ),
+      bottomNavigationBar: Nav_Bar_Te(
+      selectedIndex: selectedIndex,
+      onItemTapped: _onItemTapped,
+    ),
+    );
+  }
 }

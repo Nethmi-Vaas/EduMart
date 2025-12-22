@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:my_app/screens/Student/dashboard-main.dart';
 import 'package:my_app/screens/Teacher/DashboardTeacher.dart';
 
-class SigninStudent extends StatefulWidget {
-  const SigninStudent({super.key});
+class Signin extends StatefulWidget {
+  const Signin({super.key});
 
   @override
-  SigninStudentState createState() => SigninStudentState();
+  SigninState createState() => SigninState();
 }
 
-class SigninStudentState extends State<SigninStudent> {
+class SigninState extends State<Signin> {
   final _formKey = GlobalKey<FormState>();
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
@@ -31,14 +31,14 @@ class SigninStudentState extends State<SigninStudent> {
     } else if (selectedRole == 1) {
       // Teacher
       return [
-        const Color(0xFF0052D4),
-        const Color(0xFF4364F7),
+        const Color(0xFF466400),
+        const Color(0xFF818000),
       ];
     } else {
       // Parent
       return [
-        const Color(0xFF0BAB64),
-        const Color(0xFF3BB78F),
+        const Color(0xFF01978A),
+        const Color(0xFF002421),
       ];
     }
   }
@@ -282,8 +282,8 @@ class SigninStudentState extends State<SigninStudent> {
                                               color: Color(0xFF3A05CC),
                                             ),
                                             padding: const EdgeInsets.only(
-                                                top: 5,
-                                                bottom: 5,
+                                                top: 8,
+                                                bottom: 8,
                                                 left: 79,
                                                 right: 79),
                                             margin: const EdgeInsets.only(
@@ -296,7 +296,7 @@ class SigninStudentState extends State<SigninStudent> {
                                                   "SignIn",
                                                   style: TextStyle(
                                                     color: Color(0xFFFFFFFF),
-                                                    fontSize: 12,
+                                                    fontSize: 14,
                                                     fontWeight: FontWeight.bold,
                                                   ),
                                                 ),
@@ -317,7 +317,7 @@ class SigninStudentState extends State<SigninStudent> {
                                                 "Multi-language Support:",
                                                 style: TextStyle(
                                                   color: Color(0xFF000000),
-                                                  fontSize: 12,
+                                                  fontSize: 13,
                                                 ),
                                               ),
                                             ),
@@ -334,7 +334,7 @@ class SigninStudentState extends State<SigninStudent> {
                                                         style: TextStyle(
                                                           color:
                                                               Color(0xFF000000),
-                                                          fontSize: 10,
+                                                          fontSize: 11,
                                                         ),
                                                       ),
                                                     ),

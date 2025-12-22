@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:my_app/screens/NavBar_Stu.dart';
+import 'package:my_app/screens/signin.dart';
 
 class Profile extends StatefulWidget {
   const Profile({super.key});
@@ -1070,25 +1071,37 @@ class ProfileState extends State<Profile> {
                                   ),
                                 ),
                                 IntrinsicHeight(
-                                  child: Container(
-                                    margin: const EdgeInsets.only(bottom: 25),
-                                    width: double.infinity,
-                                    child: Column(children: [
-                                      IntrinsicWidth(
-                                        child: IntrinsicHeight(
-                                          child: Container(
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(36),
-                                              color: Color(0xFFE31212),
-                                            ),
-                                            padding: const EdgeInsets.symmetric(
-                                                vertical: 7),
-                                            child: Row(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Container(
+                                  child: InkWell(
+                                    onTap: () {
+                                      Navigator.pushReplacement(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                const Signin()), // target page
+                                      );
+                                    },
+                                    child: Container(
+                                      margin: const EdgeInsets.only(bottom: 25),
+                                      width: double.infinity,
+                                      child: Column(
+                                        children: [
+                                          IntrinsicWidth(
+                                            child: IntrinsicHeight(
+                                              child: Container(
+                                                decoration: BoxDecoration(
+                                                  borderRadius:
+                                                      BorderRadius.circular(36),
+                                                  color:
+                                                      const Color(0xFFE31212),
+                                                ),
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                        vertical: 7),
+                                                child: Row(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: [
+                                                    Container(
                                                       decoration: BoxDecoration(
                                                         borderRadius:
                                                             BorderRadius
@@ -1101,33 +1114,37 @@ class ProfileState extends State<Profile> {
                                                       width: 18,
                                                       height: 18,
                                                       child: ClipRRect(
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(36),
-                                                          child: Image.network(
-                                                            "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/587b209d-2088-4456-9425-f593f8b91a7a",
-                                                            fit: BoxFit.fill,
-                                                          ))),
-                                                  Container(
-                                                    margin:
-                                                        const EdgeInsets.only(
-                                                            right: 120),
-                                                    child: Text(
-                                                      "Logout",
-                                                      style: TextStyle(
-                                                        color:
-                                                            Color(0xFFFFFFFF),
-                                                        fontSize: 12,
-                                                        fontWeight:
-                                                            FontWeight.bold,
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(36),
+                                                        child: Image.network(
+                                                          "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/587b209d-2088-4456-9425-f593f8b91a7a",
+                                                          fit: BoxFit.fill,
+                                                        ),
                                                       ),
                                                     ),
-                                                  ),
-                                                ]),
+                                                    Container(
+                                                      margin:
+                                                          const EdgeInsets.only(
+                                                              right: 120),
+                                                      child: const Text(
+                                                        "Logout",
+                                                        style: TextStyle(
+                                                          color: Colors.white,
+                                                          fontSize: 12,
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
                                           ),
-                                        ),
+                                        ],
                                       ),
-                                    ]),
+                                    ),
                                   ),
                                 ),
                               ])))))

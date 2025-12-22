@@ -3,7 +3,6 @@ import 'package:my_app/screens/NavBar_Stu.dart';
 import 'package:my_app/screens/Student/3.dart';
 import 'package:my_app/screens/Student/dashboard-main.dart';
 
-
 class Quiz4 extends StatefulWidget {
   const Quiz4({super.key});
   @override
@@ -11,16 +10,18 @@ class Quiz4 extends StatefulWidget {
 }
 
 class Quiz4State extends State<Quiz4> {
-   int selectedIndex = 0;
+  int selectedIndex = 0;
 
   void _onItemTapped(int index) {
     setState(() {
       selectedIndex = index;
     });
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      
       body: SafeArea(
         child: Container(
           constraints: const BoxConstraints.expand(),
@@ -29,13 +30,13 @@ class Quiz4State extends State<Quiz4> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
-                child: IntrinsicHeight(
-                  child: Container(
-                    color: Color(0xFFFFFFFF),
-                    width: double.infinity,
-                    height: double.infinity,
-                    child: SingleChildScrollView(
-                        child: Column(
+                  child: IntrinsicHeight(
+                      child: Container(
+                color: Color(0xFFFFFFFF),
+                width: double.infinity,
+                height: double.infinity,
+                child: SingleChildScrollView(
+                  child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         IntrinsicHeight(
@@ -189,13 +190,13 @@ class Quiz4State extends State<Quiz4> {
                                       child: Column(children: [
                                         InkWell(
                                           onTap: () {
-                                              Navigator.push(
-                                                context,
-                                                MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        Page3()),
-                                              );
-                                            },
+                                            Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      Page3()),
+                                            );
+                                          },
                                           child: IntrinsicWidth(
                                             child: IntrinsicHeight(
                                               child: Container(
@@ -242,17 +243,17 @@ class Quiz4State extends State<Quiz4> {
                                 ]),
                           ),
                         ),
-                       
-            ]),
-              ),
-          )))],
+                      ]),
+                ),
+              )))
+            ],
           ),
         ),
       ),
       bottomNavigationBar: NavBar_Stu(
-      selectedIndex: selectedIndex,
-      onItemTapped: _onItemTapped,
-    ),
+        selectedIndex: selectedIndex,
+        onItemTapped: _onItemTapped,
+      ),
     );
   }
 }

@@ -45,6 +45,10 @@ class Quiz3State extends State<Quiz3> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        title: const Text("Quadratic Equations Quiz"),
+        backgroundColor: Color.fromARGB(255, 245, 245, 247),
+      ),
       body: SafeArea(
         child: Container(
           constraints: const BoxConstraints.expand(),
@@ -53,22 +57,6 @@ class Quiz3State extends State<Quiz3> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Top section (Back & Title)
-                Padding(
-                  padding: const EdgeInsets.only(top: 50, left: 20, bottom: 20),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: const [
-                      Text("Back to lessons",
-                          style: TextStyle(
-                              fontWeight: FontWeight.bold, fontSize: 12)),
-                      SizedBox(height: 10),
-                      Text("Quadratic Equations Quiz",
-                          style: TextStyle(
-                              fontWeight: FontWeight.bold, fontSize: 16)),
-                    ],
-                  ),
-                ),
 
                 // Question
                 Padding(
